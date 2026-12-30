@@ -1382,6 +1382,7 @@ button.switch.lgs::after,button.switch.lgs::before{display:none!important}
 .sp-rw .lgf{position:absolute;left:0;top:0;bottom:0;width:calc(100%*var(--lgp,0));background:var(--acc)}
 .sp-rw .lgk{z-index:3;left:calc((100% - var(--g)*37)*var(--lgp,0));top:50%;margin-top:calc(var(--g)*-12)}
 .sp-rw.lg input:focus-visible~.lgk{outline:2px solid var(--acc);outline-offset:2px}
+.sp-rw.dots.lg .lgf{width:calc(var(--g)*18.5 + (100% - var(--g)*37)*var(--lgp,0) - var(--g)*18.5*max(0,1 - 4*var(--lgp,0)) + var(--g)*18.5*max(0,4*var(--lgp,0) - 3))}
 .sp-rw.lg .dt{top:calc(50% + var(--g)*9);left:calc(var(--g)*18.5 + (100% - var(--g)*37)*var(--k)/4);width:3px;height:3px;margin:0 0 0 -1.5px;background:var(--lg-dot)}
 
 /* the zoom and effect-size sliders take the same knob and track */
@@ -1473,7 +1474,7 @@ button.switch.lgs::after,button.switch.lgs::before{display:none!important}
 .lgsg{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;corner-shape:round;will-change:transform,width,height;
   --rest:var(--sp-thumb);background:color-mix(in srgb,var(--rest) calc((1 - var(--k,0))*100%),var(--ktint));
   box-shadow:0 2px 8px rgba(0,0,0,calc(.2*(1 - var(--k,0))))}
-.seg>.lgsg{--rest:var(--mode-on,var(--seg-on));background:var(--rest);border-radius:calc(8px*var(--sqk,1));corner-shape:superellipse(1.3)}
+.seg>.lgsg{--rest:var(--mode-on,var(--seg-on));background:color-mix(in srgb,var(--rest) calc(100% - var(--k,0)*50%),transparent);border-radius:calc(8px*var(--sqk,1));corner-shape:superellipse(1.3)}
 .shapepick>.lgsg{--rest:var(--sp-sel);border-radius:calc(16px*var(--sqk,1));corner-shape:superellipse(1.3)}
 .lgsg-on>button{position:relative;z-index:1}
 .lgsg-on>button.on{background:none!important;box-shadow:none!important}
@@ -1760,7 +1761,7 @@ button.switch.lgs::after,button.switch.lgs::before{display:none!important}
               <button class="sp-btn" id="screset" type="button"><svg class="sf" viewBox="-288 -2189 2700 2700" aria-hidden="true" fill="currentColor"><path d="M1062 261Q877 261 708 190Q545 121 419 -5Q293 -131 224 -294Q153 -463 153 -648Q153 -833 224 -1002Q293 -1165 419 -1291Q545 -1417 708 -1486Q877 -1557 1062 -1557Q1108 -1557 1155 -1552L951 -1754Q935 -1769 927 -1791Q921 -1810 921 -1831Q921 -1853 929 -1872Q936 -1892 951 -1907Q965 -1922 984 -1930Q1003 -1939 1025 -1939Q1068 -1939 1102 -1907L1102 -1907L1513 -1489Q1529 -1473 1538 -1452Q1547 -1432 1547 -1410Q1547 -1365 1513 -1332L1101 -917L1101 -917Q1069 -887 1025 -887Q1003 -887 984 -895Q965 -903 951 -918Q937 -933 929 -952Q921 -972 921 -994Q921 -1041 952 -1069L1213 -1328Q1140 -1345 1062 -1345Q920 -1345 791 -1290Q666 -1238 570 -1141Q473 -1045 421 -920Q366 -791 366 -649Q366 -507 421 -378Q473 -253 570 -157Q666 -60 791 -8Q920 47 1062 47Q1204 47 1333 -8Q1458 -60 1554 -157Q1651 -253 1703 -378Q1758 -507 1758 -649Q1758 -671 1767 -690Q1775 -709 1790 -724Q1805 -739 1824 -747Q1844 -755 1865 -755Q1886 -755 1906 -747Q1925 -739 1940 -724Q1955 -709 1963 -690Q1971 -670 1971 -649Q1971 -464 1900 -294Q1831 -131 1705 -5Q1579 121 1416 190Q1247 261 1062 261Z"/></svg><span>Reset Scale</span></button>
             </section>
             <section class="sp-pane" id="about" data-p="about" role="tabpanel" aria-labelledby="aboutT" hidden>
-              <div class="sp-card sp-abc"><img id="aboutImg" alt="" width="190" height="190"><h2 id="aboutT">PhotoBooth <small>v166</small></h2><div class="by">@13gigabyte</div><div class="updst" id="aboutSt" hidden></div></div>
+              <div class="sp-card sp-abc"><img id="aboutImg" alt="" width="190" height="190"><h2 id="aboutT">PhotoBooth <small>v167</small></h2><div class="by">@13gigabyte</div><div class="updst" id="aboutSt" hidden></div></div>
               <button type="button" id="aboutUpd" class="sp-red upd" hidden>Check for updates</button>
               <button type="button" class="sp-btn wide" id="abHelp"><svg class="sf" viewBox="-43 -2057.5 2800 2800" aria-hidden="true" fill="currentColor"><path d="M870 403Q839 403 813 392Q787 381 769 359Q735 318 735 250V16H713Q597 16 507 -16Q416 -48 354 -110Q292 -173 260 -264Q229 -354 229 -468V-1234Q229 -1348 260 -1438Q292 -1529 354 -1592Q416 -1654 507 -1686Q597 -1718 713 -1718H2001Q2117 -1718 2207 -1686Q2298 -1654 2360 -1591Q2422 -1528 2454 -1438Q2485 -1348 2485 -1234V-468Q2485 -354 2454 -264Q2422 -174 2360 -111Q2298 -48 2207 -16Q2117 16 2001 16H1369L1031 316Q979 363 951 380Q911 403 870 403ZM937 132 1213 -142Q1244 -175 1276 -187Q1305 -197 1353 -197H2001Q2140 -197 2206 -265Q2272 -332 2272 -469V-1234Q2272 -1371 2206 -1437Q2140 -1505 2001 -1505H713Q574 -1505 507 -1437Q442 -1371 442 -1234V-469Q442 -332 507 -265Q574 -197 713 -197H836Q887 -197 912 -172Q937 -147 937 -96ZM1338 -618Q1288 -618 1260 -645Q1232 -673 1232 -723V-736Q1232 -812 1273 -869Q1290 -894 1316 -918Q1337 -936 1368 -958Q1406 -985 1424 -999Q1448 -1018 1462 -1033Q1475 -1048 1481 -1063Q1487 -1079 1487 -1099Q1487 -1144 1455 -1172Q1421 -1201 1362 -1201Q1321 -1201 1287 -1181Q1254 -1160 1230 -1122L1230 -1120L1211 -1095Q1193 -1072 1173 -1060Q1148 -1045 1117 -1045Q1099 -1045 1083 -1051Q1066 -1057 1052 -1069Q1022 -1096 1022 -1140Q1022 -1167 1031 -1197Q1043 -1237 1073 -1272Q1102 -1307 1145 -1332Q1190 -1359 1245 -1373Q1303 -1388 1369 -1388Q1437 -1388 1498 -1370Q1560 -1352 1607 -1318Q1657 -1281 1684 -1229Q1713 -1174 1713 -1107Q1713 -1016 1661 -949Q1639 -921 1604 -893Q1578 -871 1535 -843Q1484 -809 1464 -784Q1444 -758 1444 -727V-715Q1444 -695 1436 -677Q1429 -659 1415 -646Q1385 -618 1338 -618ZM1335 -320Q1309 -320 1284 -330Q1261 -340 1242 -357Q1223 -375 1213 -399Q1202 -423 1202 -450Q1202 -476 1213 -501Q1223 -524 1242 -542Q1260 -559 1284 -569Q1309 -579 1335 -579Q1362 -579 1386 -569Q1410 -560 1429 -542Q1448 -524 1458 -501Q1469 -477 1469 -450Q1469 -423 1458 -398Q1448 -375 1429 -357Q1410 -339 1386 -330Q1361 -320 1335 -320Z"/></svg><span>Welcome tip</span></button>
             </section>
@@ -6959,6 +6960,7 @@ var PBLG=(()=>{var re=Object.defineProperty;var Re=Object.getOwnPropertyDescript
   var SEG='.sp-seg,.seg,.shapepick';
   function segmented(box){
     if(box._lg)return;box._lg=1;
+    [].slice.call(box.querySelectorAll('.lgsg')).forEach(function(o){o.remove()});
     var th=mkI('lgsg');box.insertBefore(th,box.firstChild);box.classList.add('lgsg-on');
     var m=null,pid=null,down=-1,z=1,rect=null,swallow=0;
     var btns=function(){return[].slice.call(box.children).filter(function(c){return c.tagName==='BUTTON'})};
@@ -6973,7 +6975,7 @@ var PBLG=(()=>{var re=Object.defineProperty;var Re=Object.getOwnPropertyDescript
       th.style.opacity=(f.selected<0||sel()<0)&&pid===null?'0':'';
       th.style.width=r.width.toFixed(2)+'px';th.style.height=r.height.toFixed(2)+'px';th.style.transform='translate('+r.x.toFixed(2)+'px,'+r.y.toFixed(2)+'px)';
       th.style.setProperty('--k',k.toFixed(3));
-      var fade=box.classList.contains('seg')?0:k;
+      var fade=k;
       bs.forEach(function(b){var o=Math.max(0,Math.min(r.x+r.width,b.offsetLeft+b.offsetWidth)-Math.max(r.x,b.offsetLeft))/Math.max(1,b.offsetWidth);b.style.setProperty('--c',(Math.min(1,o)*(1-fade)).toFixed(3))});
     }
     var wake=runner(function(dt,now){if(!m||!box.clientWidth)return false;var f=m.advance(dt,now);draw(f);return f.moving||pid!==null});
