@@ -1,6 +1,6 @@
 /* PhotoBooth service worker: caches the app so it opens instantly and works offline. Bump V to ship an update.
    The two networks live in their own files and their own cache (M), so an app update doesn't download them again. */
-const V='photobooth-37859681ae';
+const V='photobooth-113b815206';
 const M='photobooth-models-ca6e2f77e6';   /* changes only when the networks do */
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const MODELS=['./face-model.js','./cutout-model.js'];
